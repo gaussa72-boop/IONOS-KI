@@ -16,6 +16,25 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;background-ima
 @keyframes ionos-spin{to{transform:rotate(360deg)}}
 #portal-screen{display:flex;flex-wrap:wrap;justify-content:center;gap:24px;padding:36px}.portal{min-width:220px;min-height:180px;border:1px solid #79dfff66;border-radius:24px;background:linear-gradient(145deg,#122448dd,#090d20dd);box-shadow:0 0 35px #4fbcff24;display:grid;place-items:center;padding:22px;backdrop-filter:blur(18px)}.portal.main{border-color:#f8d87999;box-shadow:0 0 40px #c9a84a2b}.portal img{max-width:100%;border-radius:16px}.portal input,#chat-container input{width:min(80vw,500px);padding:14px 18px;border-radius:14px;border:1px solid #70ddff66;background:#060b1dcc;color:white}.portal button,#chat-container button{padding:13px 22px;border:1px solid #f8d879;border-radius:14px;background:linear-gradient(120deg,#e9c76b,#a98aff);color:#0b1020;font-weight:800;cursor:pointer}.chat-frame{max-width:1000px;margin:5vh auto;padding:22px;border:1px solid #71dfff66;border-radius:24px;background:#060b1ddd;box-shadow:0 0 55px #327dff28;backdrop-filter:blur(20px)}#chat-box{min-height:45vh;padding:16px}.input-area{display:flex;gap:12px;flex-wrap:wrap}.hidden{display:none!important}
 </style>
+<style id="gauss-no-overlap-ui-v1">
+/* Shared responsive action rail: floating controls stay outside form/composer areas. */
+#ai-tools-dock{top:12px!important;right:12px!important;bottom:auto!important;left:auto!important;z-index:2147483001!important}
+#ultima-central-profile-link{top:62px!important;right:12px!important;bottom:auto!important;left:auto!important;z-index:2147483001!important;max-width:calc(100vw - 24px)!important}
+#humanitarian-donation-launch{top:110px!important;right:12px!important;bottom:auto!important;left:auto!important;z-index:2147483001!important;max-width:calc(100vw - 24px)!important;white-space:normal!important}
+#unify-pwa-tools{top:158px!important;right:12px!important;bottom:auto!important;left:auto!important;z-index:2147483001!important;display:flex!important;flex-wrap:wrap!important;gap:8px!important;max-width:calc(100vw - 24px)!important}
+#ai-tools-dock details,#humanitarian-donation-panel{max-height:calc(100dvh - 180px)!important;overflow:auto!important}
+#input-area,#chat-input-area,.chat-input-area,.chat-composer,.composer,[class*="chat-composer"],[class*="message-input"],form[role="search"]{position:relative!important;z-index:2!important;display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:8px!important;max-width:100%!important}
+#input-area input,#input-area textarea,#chat-input-area input,#chat-input-area textarea,.chat-composer input,.chat-composer textarea,.composer input,.composer textarea{flex:1 1 auto!important;min-width:0!important;max-width:100%!important}
+#input-area button,#chat-input-area button,.chat-composer button,.composer button{position:relative!important;flex:0 0 auto!important;min-height:44px!important}
+@media(max-width:600px){
+ #ai-tools-dock{top:10px!important;right:10px!important;left:auto!important}
+ #ultima-central-profile-link{top:58px!important;right:10px!important;font-size:12px!important}
+ #humanitarian-donation-launch{top:104px!important;right:10px!important;font-size:12px!important}
+ #unify-pwa-tools{top:150px!important;right:10px!important;left:10px!important;justify-content:flex-start!important}
+ #unify-pwa-tools a,#unify-pwa-tools button{min-height:42px!important;padding:9px 11px!important}
+}
+@media(prefers-reduced-motion:reduce){#ai-tools-dock *,#unify-pwa-tools *{transition:none!important}}
+</style>
 </head>
 
 <body>
