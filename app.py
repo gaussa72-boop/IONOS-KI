@@ -156,7 +156,7 @@ def _openai_reply(message, history, model=None):
     use_router=(AI_PROVIDER=="openrouter" and bool(router_key)) or (not openai_key and bool(router_key))
     research_context=load_author_research_context()
     if use_router:
-        client=OpenAI(api_key=router_key,base_url="https://openrouter.ai/api/v1")
+        client=OpenAI(api_key=router_key,base_url="https://openrouter.ai/api/v1",timeout=55.0,max_retries=0)
         response=client.chat.completions.create(
             model=OPENROUTER_MODEL,
             messages=[
@@ -168,7 +168,7 @@ def _openai_reply(message, history, model=None):
         return response.choices[0].message.content.strip() if response.choices[0].message.content else None
     if not openai_key:
         return None
-    client=OpenAI(api_key=openai_key)
+    client=OpenAI(api_key=openai_key,timeout=55.0,max_retries=0)
     options={
         "model":OPENAI_MODEL,
         "instructions":"Du bist IONOS-KI V2. Arbeite präzise, strukturiert, kontextbewusst und ehrlich. Prüfe Annahmen und behaupte keine nicht ausgeführten Aktionen.\\n\\nAutorenspezifisches Forschungswissen; Evidenzstatus klar kennzeichnen:\\n"+research_context,
